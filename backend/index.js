@@ -1,4 +1,11 @@
-require("dotenv").config();
+const dotenv=require("dotenv").config();
+const express=require('express');
+const cors=require("cors");
+const mongoose=require("mongoose");
+const bodyParser = require("body-parser");
+const http=require("http");
+const {Server}=require("socket.io");
+
 const yargs=require("yargs/yargs");
 const {hideBin}=require("yargs/helpers");
 
@@ -10,8 +17,13 @@ const {pushRepo}=require("./controllers/push");
 const {revertRepo}=require("./controllers/revert");
 const { describe } = require("yargs");
 
+
+
+// dotenv.config();
+
 yargs(hideBin(process.argv))
-.command("init","Initialised a bew repository",{},initRepo,)
+.command("start","Starts a new server",{},startServer)
+.command("init","Initialised a new repository",{},initRepo,)
 .command("add <file>","Add a file to the repository",
     (yargs)=>{
         yargs.positional("file",{
@@ -44,4 +56,55 @@ yargs(hideBin(process.argv))
 .demandCommand(1,"you need atleast one command")
 .help()
 .argv;
+
+function startServer(){
+    const app=express();
+    const port=process.env.PORT ||3000;
+
+    app.use(bodyParser.json());
+    app.use(express.json());
+
+    const mongoURI=process.env.MONGODB_URI;
+
+    mongoose.connect(mongoURI).then(()=>{
+        console.log("mongodb connected");
+    }).catch((err)=>{
+        console.error("unable to connect: ",err);
+    });
+
+    app.use(cors({origin:"*"}));
+
+    app.get("/",(req,res)=>{
+        res.send("Welcome");
+    });
+
+    const user="test";
+    const httpServer=http.createServer(app);
+    const io=new Server(httpServer,{
+        cors:{
+            origin:"*",
+            methods:["GET","POST"],
+        },
+    });
+
+    io.on("connection",(socket)=>{
+        socket.on("joinRoom",(userID)=>{
+            // user=userID;
+            console.log("====");
+            console.log("user");
+            console.log("====");
+            socket.join(userID);
+        });
+    });
+    const db=mongoose.connection;
+
+    db.once("open",async()=>{
+        console.log("CRUD operations called");
+    });
+
+    httpServer.listen(port,()=>{
+        console.log(`Server is running on the port ${port}`);
+    })
+}
+
 
