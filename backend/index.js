@@ -1,3 +1,4 @@
+require("dotenv").config();
 const yargs=require("yargs/yargs");
 const {hideBin}=require("yargs/helpers");
 
@@ -13,27 +14,34 @@ yargs(hideBin(process.argv))
 .command("init","Initialised a bew repository",{},initRepo,)
 .command("add <file>","Add a file to the repository",
     (yargs)=>{
-        yargs.postional("file",{
+        yargs.positional("file",{
             describe:"File to be addded to the staging area",
             type:"string",
         });
-    },addRepo)
+    },(argv)=>{
+        addRepo(argv.file);
+    })
 .command("commit <message>","Commit the staged files",
     (yargs)=>{
-        yargs.postional("message",{
+        yargs.positional("message",{
             describe:"Commit message",
             type:"string",
         });
-    },commitRepo)
+    },(argv)=>{
+        commitRepo(argv.message);
+    })
 .command("pull","Pull the changes from main",{},pullRepo)
 .command("push","Push the changes to the repository",{},pushRepo)
 .command("revert <commitID>","Revert the changes to the repository",
     (yargs)=>{
-        yargs.postional("commitID",{
+        yargs.positional("commitID",{
             describe:"Commit ID to revert to",
             type:"string",
         });
-    },revertRepo)
+    },(argv)=>{
+        revertRepo(argv.commitID);
+    })
 .demandCommand(1,"you need atleast one command")
 .help()
 .argv;
+

@@ -1,7 +1,13 @@
 
-const fs=require('fs').promises;
+const fs=require("fs").promises;
 const path=require("path");
+const { exec } = require("child_process");
 
+exec('attrib +h ".trailGit"', (err) => {
+    if (err) {
+        console.error("Unable to hide repository folder");
+    }
+});
 
 async function initRepo(){
     const repoPath=path.resolve(process.cwd(),".trailGit");
@@ -18,6 +24,5 @@ async function initRepo(){
         console.error("Error initialising repository",err);
     }
 }
-
 
 module.exports={initRepo};
