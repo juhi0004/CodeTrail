@@ -3,7 +3,7 @@ const { required } = require("yargs");
 const {Schema}=mongoose;
 
 
-const RepositorySchema=new SchemaTypeOptions({
+const RepositorySchema=new Schema({
     name:{
         type:String,
         required:true,
@@ -25,7 +25,7 @@ const RepositorySchema=new SchemaTypeOptions({
         ref:"User",
         required:true,
     },
-    issue:[
+    issues:[
         {
             type:Schema.Types.ObjectId,
             ref:"Issue"
@@ -35,4 +35,4 @@ const RepositorySchema=new SchemaTypeOptions({
 
 const Repository=mongoose.model("Repository",RepositorySchema);
 
-export default Repository;
+module.exports= Repository;

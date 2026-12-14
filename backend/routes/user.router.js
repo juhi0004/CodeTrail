@@ -6,8 +6,8 @@ const userRouter=express.Router();
 userRouter.get("/allUsers",userController.getAllUsers);
 userRouter.post("/signup",userController.signup);
 userRouter.post("/login",userController.login);
-userRouter.get("/userProfile",userController.getUserProfile);
-userRouter.post("/updateProfile",userController.updateUserProfile);
-userRouter.delete("/deleteProfile",userController.deleteUserProfile);
+userRouter.get("/userProfile/:id",userController.getUserProfile);
+userRouter.put("/user/updateProfile/:id",userController.updateUserProfile);
+userRouter.delete("/user/deleteProfile/:id",userController.deleteUserProfile);
 
 module.exports=userRouter;
