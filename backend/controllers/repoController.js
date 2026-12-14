@@ -122,16 +122,6 @@ async function updateRepositoryById(req,res){
 
 async function deleteRepositoryById(req,res){
     const {id}=req.params;
-    try{
-
-    }catch(err){
-        console.error("Error updating a repository",err.message);
-        res.status(500).send("Server error!");
-    }
-};
-
-async function toggleVisibilityById(req,res){
-    const {id}=req.params;
     
 
     try{
@@ -146,6 +136,29 @@ async function toggleVisibilityById(req,res){
 
         res.json({
             message:"Repository deleted successfully",
+        });
+    }catch(err){
+        console.error("Error updating visibility of a  repository",err.message);
+        res.status(500).send("Server error!");
+    }
+};
+
+async function toggleVisibilityById(req,res){
+    const {id}=req.params;
+    
+
+    try{
+        const repository=await Repository.findById(id);
+        if(!repository){
+            return res.stauts(404).json({error:"Repo not found"});
+        }
+        repository.visibility=!repository.visibility;
+        
+
+        const updatedRepository=await repository.save();
+
+        res.json({
+            message:"Repository visibility changed successfully",
         });
     }catch(err){
         console.error("Error updating visibility of a  repository",err.message);
