@@ -3,6 +3,7 @@ const { required } = require("yargs");
 const {Schema}=mongoose;
 
 const userSchema=new Schema({
+    timestamps:true,
     username:{
         type:String,
         required:true,

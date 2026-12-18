@@ -1,4 +1,4 @@
-import React ,{useEffect}from "react";
+import { useEffect } from "react";
 import {useNavigate,useRoutes} from 'react-router-dom'
 
 //pages list
@@ -13,22 +13,22 @@ import Signup from "./components/auth/Signup"
 import {useAuth} from"./authContext";
 
 const ProjectRoutes=()=>{
-    const {currentser,setCurrentUser}=useAuth();
+    const {currentUser,setCurrentUser}=useAuth();
     const navigate=useNavigate();
 
     useEffect(()=>{
         const userIdFromStorage=localStorage.getItem("userId");
-        if(userIdFromStorage &&!currentser){
+        if(userIdFromStorage &&!currentUser){
             setCurrentUser(userIdFromStorage);
         }
-        if(!userIdFromStorage && !["/auth","/signup"]).includes(window.location.pathname){
+        if(!userIdFromStorage && !["/auth","/signup"].includes(window.location.pathname)){
             navigate("/auth");
         }
 
-        if(userIdFromStorage && window.location.pathname='./auth'){
+        if(userIdFromStorage && window.location.pathname==='/auth'){
             navigate("/");
         }
-    },[currentser,navigate,setCurrentUser]);
+    },[currentUser,navigate,setCurrentUser]);
 
     let element=useRoutes([
         {

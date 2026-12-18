@@ -1,23 +1,17 @@
-import React,{createContext, useContext,useState,useEffect,} from 'react';
+import { createContext, useContext, useState } from 'react';
 
+const AuthContext = createContext();
 
-const AuthContext=createContext();
-
-export const useAuth=()=>{
+// eslint-disable-next-line react-refresh/only-export-components
+export const useAuth = () => {
     return useContext(AuthContext);
 }
 
-export const AuthProvider=({children})=>{
-    const [currentUser,setCurrentUser]=useState(null);
-    useEffect(()=>{
-        const userId=localStorage.getItem('userId');
-        if(userId){
-            setCurrentUser(userId);
-        }
-    },[]);
+export const AuthProvider = ({ children }) => {
+    const [currentUser, setCurrentUser] = useState(() => localStorage.getItem('userId'));
 
-    const value={
-        currentUser,setCurrentUser
+    const value = {
+        currentUser, setCurrentUser
     }
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
